@@ -1,0 +1,27 @@
+
+.flor {
+    font-size: 100px;
+    margin: 25px;
+    cursor: pointer;
+    transition: transform .8s;
+}
+
+.flor:hover {
+    transform: scale(1.2);
+}
+
+.flor.abierta {
+    transform: scale(1.5) rotate(10deg);
+}
+
+.mensaje-flor {
+    color: #8b2449;
+    font-weight: bold;
+    min-height: 35px;
+}
+
+.dedicatoria {
+    max-width: 550px;
+    margin: 30px auto;
+    color: #71334b;
+}

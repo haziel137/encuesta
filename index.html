@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para Estrella ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #190810, #511b31, #230c18);
+    color: #fff0f3;
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow-x: hidden;
+    padding: 30px 15px;
+}
+
+.contenedor {
+    max-width: 550px;
+    width: 100%;
+    padding: 35px 20px;
+    animation: aparecer 2s ease;
+}
+
+.etiqueta {
+    color: #e7a6b8;
+    letter-spacing: 5px;
+    font-size: 12px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(45px, 10vw, 65px);
+    color: #ffd0dc;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.subtitulo {
+    color: #e8bdca;
+    font-size: 16px;
+    margin-bottom: 35px;
+}
+
+/* FOTOGRAFÍA */
+
+.marco {
+    width: 100%;
+    max-width: 330px;
+    height: 360px;
+    margin: auto;
+    padding: 10px;
+    background: #f8e8eb;
+    box-shadow: 0 10px 40px #0007;
+    border-radius: 4px;
+    transform: rotate(-2deg);
+    transition: .5s;
+}
+
+.marco:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+.marco img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+.pie-foto {
+    color: #e8b1c1;
+    font-size: 14px;
+    margin-top: 25px;
+    letter-spacing: 1px;
+}
+
+/* CORAZÓN */
+
+.corazon {
+    font-size: 65px;
+    margin: 30px 0;
+    display: inline-block;
+    animation: latir 1.2s infinite;
+    filter: drop-shadow(0 0 15px #ff547c);
+}
+
+@keyframes latir {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* DEDICATORIA */
+
+.mensaje {
+    max-width: 420px;
+    margin: 10px auto;
+    color: #f3d5de;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.firma {
+    color: #e8a6ba;
+    font-size: 15px;
+    margin-top: 30px;
+    font-style: italic;
+}
+
+/* MÚSICA */
+
+.musica {
+    margin-top: 30px;
+    background: transparent;
+    border: 1px solid #d995aa;
+    border-radius: 30px;
+    color: #ffe0e8;
+    padding: 10px 22px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.musica:hover {
+    background: #a52c52;
+}
+
+/* CORAZONES FLOTANTES */
+
+.flotante {
+    position: fixed;
+    bottom: -30px;
+    color: #ff9bb8;
+    pointer-events: none;
+    animation: subir 7s linear forwards;
+}
+
+@keyframes subir {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 480px) {
+    .marco {
+        height: 320px;
+        max-width: 280px;
+    }
+
+    .mensaje {
+        font-size: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="musica" loop>
+    <source src="css/Caifanes - Debajo de Tu Piel (Cover Audio) - caifanesVEVO.mp3" type="audio/mpeg">
+</audio>
+
+<main class="contenedor">
+
+    <p class="etiqueta">Un pequeño detalle para ti</p>
+
+    <h1>Estrella ✨</h1>
+
+    <p class="subtitulo">
+        Hay personas que hacen especial nuestra historia.
+    </p>
+
+    <!-- AQUÍ VA TU FOTOGRAFÍA -->
+    <div class="marco">
+        <img src="css/hola.jpeg" alt="Un recuerdo especial">
+    </div>
+
+    <p class="pie-foto">
+        Un recuerdo que guardo con cariño.
+    </p>
+
+    <div class="corazon">❤️</div>
+
+    <p class="mensaje">
+        Quiero que sepas que te quiero de una manera
+        sincera. Sé que no todo fue perfecto,
+        pero mis sentimientos son reales.
+
+        <br><br>
+
+        No quiero quedarme solamente en palabras.
+        Me gustaría demostrarte con hechos que
+        puedo hacer las cosas mejor.
+
+        <br><br>
+
+        Mereces cosas bonitas, tranquilidad
+        y mucho amor.
+    </p>
+
+    <p class="firma">
+        Con mucho cariño, para ti. ❤️
+    </p>
+ <button class="musica" onclick="controlMusica()" id="boton">
+        ♫ Reproducir música
+    </button>
+
+
+</main>
+
+<script>
+const audio = document.getElementById("musica");
+
+function controlMusica() {
+    const boton = document.getElementById("boton");
+
+    if (audio.paused) {
+        audio.play().then(() => {
+            boton.innerText = "♫ Pausar música";
+        }).catch(() => {
+            boton.innerText = "No se pudo reproducir";
+        });
+    } else {
+        audio.pause();
+        boton.innerText = "♫ Reproducir música";
+    }
+}
+
+// Corazones discretos
+function crearCorazon() {
+    const elemento = document.createElement("div");
+
+    elemento.className = "flotante";
+    elemento.innerHTML = "♥";
+    elemento.style.left = Math.random() * 100 + "vw";
+    elemento.style.fontSize = (12 + Math.random() * 15) + "px";
+
+    document.body.appendChild(elemento);
+
+    setTimeout(() => elemento.remove(), 7000);
+}
+
+setInterval(crearCorazon, 1800);
+</script>
+
+</body>
+</html>
